@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplomat's Dial - Global Cooperation Mastery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Diplomat's Dial <span
+                style="font-size: 0.8rem; vertical-align: middle; color: var(--accent); opacity: 0.8;">Special
+                Edition</span></div>
+        <div class="nav-links">
+            <a href="#daily" class="active">Today's Study</a>
+            <a href="#vocab">My Glossary</a>
+            <a href="#ai">AI Concierge</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Landing Page Section -->
+        <section id="landing" class="landing-section">
+            <h1 class="landing-title">Select Professional Path</h1>
+            <p class="landing-subtitle">국제협력 전문가를 위한 실전 회화 코스를 선택하세요</p>
+
+            <div class="landing-grid">
+                <div class="landing-card" data-category="meeting">
+                    <div class="icon">💼</div>
+                    <h3>대면 회의</h3>
+                    <p class="card-subtitle">Face-to-Face Meetings</p>
+                    <p class="card-desc">아젠다 선정부터 의견 개진, 찬반 논의 및 공식 합의까지 현장의 핵심 대화</p>
+                </div>
+                <div class="landing-card" data-category="protocol">
+                    <div class="icon">🏛️</div>
+                    <h3>의전 및 영접</h3>
+                    <p class="card-subtitle">Protocol & Reception</p>
+                    <p class="card-desc">귀빈 맞이, 동선 안내, 일정 조율 등 품격 있는 환대와 실무 의전의 정석</p>
+                </div>
+                <div class="landing-card" data-category="social">
+                    <div class="icon">🍷</div>
+                    <h3>네트워킹</h3>
+                    <p class="card-subtitle">Networking & Social</p>
+                    <p class="card-desc">스몰톡, 오찬 및 만찬 매너 등 상호 유대감을 넓히는 세련된 사교 회화</p>
+                </div>
+                <div class="landing-card" data-category="online">
+                    <div class="icon">🌐</div>
+                    <h3>온라인 회의</h3>
+                    <p class="card-subtitle">Online Diplomacy</p>
+                    <p class="card-desc">화상 회의 플랫폼 매너, 발언권 요청 및 돌발 기술 이슈 대응 전략</p>
+                </div>
+                <div class="landing-card specialty" data-category="shuffle">
+                    <div class="icon">✨</div>
+                    <h3>종합 랜덤 학습</h3>
+                    <p class="card-subtitle">Comprehensive Shuffle</p>
+                    <p class="card-desc">모든 분야의 핵심 표현들을 무작위로 섞어 실전처럼 복습하는 코스</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study View Section (Includes daily expression) -->
+        <section id="study-view" class="hidden">
+            <div class="study-nav">
+                <button class="nav-btn" data-category="meeting">대면 회의</button>
+                <button class="nav-btn" data-category="protocol">의전/영접</button>
+                <button class="nav-btn" data-category="social">네트워킹</button>
+                <button class="nav-btn" data-category="online">온라인</button>
+                <button class="nav-btn specialty" data-category="shuffle">랜덤</button>
+                <button id="back-to-landing" class="nav-btn-back">← 처음으로</button>
+            </div>
+
+            <div id="daily" class="hero">
+                <div class="card daily-card">
+                    <div class="card-header">
+                        <div>
+                            <span id="category-badge" class="badge">Professional Protocol</span>
+                            <p id="current-date" class="date-text"></p>
+                        </div>
+                        <div class="level-selectors">
+                            <label class="level-checkbox"><input type="checkbox" checked data-level="1"> Lv 1</label>
+                            <label class="level-checkbox"><input type="checkbox" checked data-level="2"> Lv 2</label>
+                            <label class="level-checkbox"><input type="checkbox" checked data-level="3"> Lv 3</label>
+                        </div>
+                    </div>
+
+                    <div id="expression-container" class="expression-list">
+                        <!-- Levels will be dynamically injected here -->
+                    </div>
+
+                    <div class="button-group"
+                        style="margin-top: 2.5rem; display: flex; gap: 0.8rem; justify-content: center;">
+                        <button class="btn btn-nav" id="prev-expr">← 이전</button>
+                        <button class="btn btn-secondary" id="add-all-vocab">단어장 저장</button>
+                        <button class="btn btn-nav" id="next-expr">다음 →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vocab" class="vocab-section hidden">
+            <h2 class="section-title">내 단어장</h2>
+            <div id="vocab-list" class="vocab-grid">
+                <!-- 단어 리스트가 여기 추가됩니다 -->
+                <p class="empty-msg">아직 저장된 단어가 없습니다. 오늘의 표현을 추가해 보세요!</p>
+            </div>
+        </section>
+
+        <section id="ai" class="ai-section hidden">
+            <div class="card ai-chat">
+                <h2 class="section-title">AI 문장 교정</h2>
+                <div id="chat-window" class="chat-window">
+                    <div class="message system">교정하고 싶은 영어 문장을 입력하세요.</div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="ai-input" placeholder="문장을 입력하세요...">
+                    <button class="btn btn-send" id="ai-send">검사</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Word Lookup Tooltip -->
+    <div id="word-tooltip" class="word-tooltip hidden">
+        <div id="tooltip-content"></div>
+        <div class="tooltip-arrow"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
